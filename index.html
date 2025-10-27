@@ -10,13 +10,16 @@
       margin-top: 100px;
     }
     button {
-      font-size: 36px;
-      padding: 20px 40px;
+      font-size: 80px;          /* 버튼 글자 크게 */
+      padding: 50px 100px;      /* 버튼 크기 크게 */
       background-color: #4CAF50;
       color: white;
       border: none;
-      border-radius: 5px;
+      border-radius: 15px;
       cursor: pointer;
+    }
+    h1, h2 {
+      margin: 40px 0;
     }
   </style>
 </head>
@@ -25,28 +28,28 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
+    let productId = params.get("id");
+    if (!productId) {
+      // 테스트용: id 없으면 기본값 사용
+      productId = "default";
+    }
+
+    const key = "received_" + productId;
+    const received = localStorage.getItem(key);
     const content = document.getElementById("content");
 
-    if (!productId) {
-      content.innerHTML = "<h2 style='font-size:36px;'>잘못된 접근입니다.</h2>";
+    if (received === "true") {
+      content.innerHTML = "<h2 style='font-size:80px; color:red;'>이미 상품을 수령하셨습니다.</h2>";
     } else {
-      const key = "received_" + productId;
-      const received = localStorage.getItem(key);
+      content.innerHTML = `
+        <h1 style="font-size:100px;">상품을 수령하시겠습니까?</h1>
+        <button id="yesBtn">네</button>
+      `;
 
-      if (received === "true") {
-        content.innerHTML = "<h2 style='font-size:36px;'>이미 상품을 수령하셨습니다.</h2>";
-      } else {
-        content.innerHTML = `
-          <h1 style="font-size:50px;">상품을 수령하시겠습니까?</h1>
-          <button id="yesBtn">네</button>
-        `;
-
-        document.getElementById("yesBtn").addEventListener("click", () => {
-          localStorage.setItem(key, "true");
-          content.innerHTML = "<h2 style='font-size:36px; color:green;'>상품을 수령했습니다.</h2>";
-        });
-      }
+      document.getElementById("yesBtn").addEventListener("click", () => {
+        localStorage.setItem(key, "true");
+        content.innerHTML = "<h2 style='font-size:100px; color:green;'>상품을 수령했습니다.</h2>";
+      });
     }
   </script>
 </body>
